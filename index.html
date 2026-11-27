@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACT - American College of Technology</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            navy: {
+              900: '#081b36',
+              800: '#0e274b',
+              700: '#163663',
+            },
+            gold: {
+              400: '#eab946',
+              500: '#d6a22e',
+              600: '#b6851e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .hero-bg {
+      background:
+        radial-gradient(circle at 75% 25%, rgba(30, 74, 138, 0.45) 0%, transparent 50%),
+        radial-gradient(circle at 15% 80%, rgba(214, 162, 46, 0.12) 0%, transparent 45%),
+        linear-gradient(135deg, #0b2242 0%, #081830 60%, #051022 100%);
+    }
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+    }
+    .glass-subcard {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .glass-subcard:hover {
+      transform: translateY(-2px);
+      border-color: rgba(234, 185, 70, 0.4);
+      background: rgba(255, 255, 255, 0.075);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-slate-800 bg-white">
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-full bg-navy-900 border-2 border-gold-500 flex items-center justify-center text-gold-400 font-serif font-bold text-xs shadow-sm group-hover:scale-105 transition-transform">
+          ACT
+        </div>
+        <div class="leading-tight">
+          <span class="block font-bold text-navy-900 text-base tracking-tight">ACT</span>
+          <span class="block text-[11px] text-slate-500 font-medium">American College of Technology</span>
+        </div>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
+        <a href="#" class="text-gold-600 font-semibold relative py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-0.5 after:bg-gold-500 after:rounded-full">Home</a>
+        
+        <div class="relative group py-2">
+          <button class="flex items-center gap-1 hover:text-navy-900 transition">
+            <span>About</span>
+            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full w-48 bg-white rounded-xl shadow-lg border border-slate-100 py-2 text-xs text-slate-600">
+            <a href="#" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-900">Mission &amp; Vision</a>
+            <a href="#" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-900">Accreditation</a>
+            <a href="#" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-900">Leadership</a>
+          </div>
+        </div>
+
+        <div class="relative group py-2">
+          <button class="flex items-center gap-1 hover:text-navy-900 transition">
+            <span>Academic Programs</span>
+            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full w-56 bg-white rounded-xl shadow-lg border border-slate-100 py-2 text-xs text-slate-600">
+            <a href="#" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-900">MSc in Computer Science</a>
+            <a href="#" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-900">MBA Programs</a>
+            <a href="#" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-900">Undergraduate Degrees</a>
+          </div>
+        </div>
+
+        <div class="relative group py-2">
+          <button class="flex items-center gap-1 hover:text-navy-900 transition">
+            <span>Training &amp; Consulting</span>
+            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full w-52 bg-white rounded-xl shadow-lg border border-slate-100 py-2 text-xs text-slate-600">
+            <a href="#" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-900">Corporate Training</a>
+            <a href="#" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-900">IT &amp; Business Consulting</a>
+          </div>
+        </div>
+
+        <div class="relative group py-2">
+          <button class="flex items-center gap-1 hover:text-navy-900 transition">
+            <span>News &amp; Others</span>
+            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full w-44 bg-white rounded-xl shadow-lg border border-slate-100 py-2 text-xs text-slate-600">
+            <a href="#" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-900">Latest News</a>
+            <a href="#" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-900">Events &amp; Seminars</a>
+            <a href="#" class="block px-4 py-2 hover:bg-slate-50 hover:text-navy-900">Contact Us</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Right Action Buttons -->
+      <div class="hidden sm:flex items-center gap-2.5">
+        <a href="#" class="px-3.5 py-2 text-xs font-medium text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition">
+          Your Safety Matters
+        </a>
+        <a href="#" class="px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition">
+          Login
+        </a>
+        <a href="#" class="px-4 py-2 text-xs font-semibold text-navy-900 bg-gradient-to-r from-gold-400 to-gold-500 rounded-lg shadow-sm hover:shadow hover:brightness-105 transition">
+          Apply Now
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <!-- Collapsible Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-2 text-sm">
+      <a href="#" class="block py-2 font-semibold text-gold-600">Home</a>
+      <a href="#" class="block py-2 text-slate-700 hover:text-navy-900">About</a>
+      <a href="#" class="block py-2 text-slate-700 hover:text-navy-900">Academic Programs</a>
+      <a href="#" class="block py-2 text-slate-700 hover:text-navy-900">Training &amp; Consulting</a>
+      <a href="#" class="block py-2 text-slate-700 hover:text-navy-900">News &amp; Others</a>
+      <div class="pt-3 flex flex-wrap gap-2 border-t border-slate-100">
+        <a href="#" class="px-3.5 py-2 text-xs font-medium text-slate-600 border border-slate-200 rounded-lg">Your Safety Matters</a>
+        <a href="#" class="px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg">Login</a>
+        <a href="#" class="px-4 py-2 text-xs font-semibold text-navy-900 bg-gold-400 rounded-lg">Apply Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-bg text-white relative overflow-hidden">
+    <div class="hero-grid absolute inset-0 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Column: Main Headline & CTAs -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Accreditation Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold-400/25 text-gold-400 text-[11px] font-semibold tracking-wider uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
+            <span>FDRE ETA ACCREDITED INSTITUTION</span>
+          </div>
+
+          <!-- Hero Heading -->
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.12] tracking-tight">
+            Ethiopia's Gateway to<br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-200">International</span><br>
+            Higher Education
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+            Accredited programs, globally benchmarked standards, and a direct institutional bridge to the United States, delivered in the heart of Addis Ababa.
+          </p>
+
+          <!-- Partnership Line -->
+          <div class="flex flex-wrap items-center gap-3 pt-1 text-[11px] tracking-widest uppercase text-slate-400 font-medium">
+            <span>IN PARTNERSHIP WITH</span>
+            <span class="h-px w-8 bg-gold-400/50"></span>
+            <span class="text-slate-200">MAHARISHI INTERNATIONAL UNIVERSITY, USA</span>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#" class="group inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gold-400 hover:bg-gold-500 text-navy-900 font-semibold text-sm transition shadow-lg shadow-gold-500/15">
+              <span>Start Application</span>
+              <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+            <a href="#" class="px-5 py-3 rounded-lg glass-card hover:bg-white/10 text-white font-medium text-sm transition">
+              Explore Programs
+            </a>
+            <a href="#" class="px-5 py-3 rounded-lg glass-card hover:bg-white/10 text-white font-medium text-sm transition">
+              Apply to CAP Program
+            </a>
+          </div>
+
+          <!-- Bottom Trust Pills -->
+          <div class="flex flex-wrap items-center gap-3 pt-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
+              <span class="text-gold-400">★</span> Internationally accredited
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
+              <span class="text-gold-400">★</span> Career-ready learning
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Column: Institutional Impact Card -->
+        <div class="lg:col-span-5 relative pb-12 sm:pb-8">
+          <div class="glass-card rounded-2xl p-6 sm:p-7 shadow-2xl">
+            
+            <!-- Card Header -->
+            <div class="flex items-start justify-between mb-6">
+              <div>
+                <p class="text-[10px] font-semibold tracking-widest uppercase text-gold-400 mb-1">
+                  INSTITUTIONAL IMPACT AT A GLANCE
+                </p>
+                <h2 class="font-serif text-xl font-bold text-white">
+                  ACT is built for outcomes
+                </h2>
+              </div>
+              <div class="w-9 h-9 rounded-lg bg-gold-400/15 border border-gold-400/25 flex items-center justify-center text-gold-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+            </div>
+
+            <!-- 2x2 Stats Grid -->
+            <div class="grid grid-cols-2 gap-3.5">
+              
+              <!-- Stat 1 -->
+              <div class="glass-subcard rounded-xl p-4 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gold-400/15 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xl font-bold text-gold-400 leading-none">1,500+</div>
+                  <div class="text-xs text-slate-300 mt-1.5">Graduates</div>
+                </div>
+              </div>
+
+              <!-- Stat 2 -->
+              <div class="glass-subcard rounded-xl p-4 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gold-400/15 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                </div>
+                <div>
+                  <div class="text-xl font-bold text-gold-400 leading-none">4,500+</div>
+                  <div class="text-[11px] text-slate-300 mt-1.5 leading-snug">Professionals trained and placed successfully</div>
+                </div>
+              </div>
+
+              <!-- Stat 3 -->
+              <div class="glass-subcard rounded-xl p-4 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gold-400/15 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xl font-bold text-gold-400 leading-none">7</div>
+                  <div class="text-xs text-slate-300 mt-1.5">Academic Programs</div>
+                </div>
+              </div>
+
+              <!-- Stat 4 -->
+              <div class="glass-subcard rounded-xl p-4 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gold-400/15 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xl font-bold text-gold-400 leading-none">8+</div>
+                  <div class="text-xs text-slate-300 mt-1.5">Years of Excellence</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Floating Gold Callout Box -->
+          <div class="sm:absolute sm:-bottom-4 sm:-right-4 mt-4 sm:mt-0 w-full sm:w-64 bg-gradient-to-br from-gold-400 to-gold-500 rounded-xl p-4 shadow-xl border border-gold-300">
+            <h3 class="font-serif font-bold text-base text-navy-900 mb-1">
+              U.S.-Ethiopia Bridge
+            </h3>
+            <p class="text-[11px] text-navy-900/90 leading-relaxed font-medium">
+              Sholla Technology (USA) and institutional partnerships that expand ACT's reach.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner Logos Strip -->
+  <section class="bg-slate-50/70 border-b border-slate-200 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-6">
+        <div class="px-3 py-1 border border-teal-500 text-teal-600 font-bold text-xs tracking-wider rounded bg-white">ICDL</div>
+        <div class="text-sky-600 font-semibold text-sm tracking-tight">prometric<sup class="text-[9px]">®</sup></div>
+        <div class="text-emerald-700 font-serif text-[10px] leading-tight uppercase font-semibold max-w-[110px]">Maharishi International University</div>
+        <div class="text-red-600 font-bold text-xs tracking-widest uppercase">ORACLE <span class="block text-[9px] text-slate-500 font-normal">Academy</span></div>
+        <div class="text-sky-700 font-bold text-xs leading-tight">CISCO <span class="font-normal text-slate-600">Networking Academy</span></div>
+        <div class="flex items-center gap-1.5 text-red-600 font-bold text-sm tracking-wide">
+          <span class="text-lg">❀</span> HUAWEI
+        </div>
+        <div class="flex items-center gap-1 text-emerald-700 font-bold text-xs">
+          <span>✳</span> Infosec
+        </div>
+        <div class="hidden xl:block px-3 py-1 border border-teal-500 text-teal-600 font-bold text-xs tracking-wider rounded bg-white">ICDL</div>
+        <div class="hidden xl:block text-sky-600 font-semibold text-sm tracking-tight">prometric<sup class="text-[9px]">®</sup></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>
